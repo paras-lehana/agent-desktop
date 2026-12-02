@@ -1,0 +1,19 @@
+{
+  "name": "calculator-demo",
+  "description": "Safe demo: open Windows Calculator, work out 1 + 2, check the display says 3, close it.",
+  "app": "CalculatorApp.exe",
+  "window": "Calculator",
+  "engines": ["agent-desktop", "uia"],
+  "actions": [
+    { "action": "launch", "label": "Open Calculator", "aumid": "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App", "if_missing": true },
+    { "action": "wait", "label": "Window appears", "until": "window", "timeout": 20000 },
+    { "action": "click", "label": "Clear", "target": { "native_id": "clearButton" }, "optional": true },
+    { "action": "click", "label": "1", "target": { "native_id": "num1Button" } },
+    { "action": "click", "label": "+", "target": { "native_id": "plusButton" } },
+    { "action": "click", "label": "2", "target": { "native_id": "num2Button" } },
+    { "action": "click", "label": "=", "target": { "native_id": "equalButton" } },
+    { "action": "extract", "label": "Read display", "name": "display", "target": { "native_id": "CalculatorResults" } },
+    { "action": "assert", "label": "Display shows 3", "target": { "native_id": "CalculatorResults" }, "property": "name", "equals": "Display is 3" },
+    { "action": "window", "label": "Close Calculator", "op": "close" }
+  ]
+}

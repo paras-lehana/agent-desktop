@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop Flows</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff6d5a'/><path d='M8 16h6m4 0h6M14 16a2 2 0 104 0 2 2 0 10-4 0' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Desktop <span>Flows</span></h1>
+    <div class="chips" id="engine-chips" aria-label="Engine status"></div>
+    <div class="screenoff" id="screenoff">
+      <span>Screen Off uses</span>
+      <select id="screenoff-engines" aria-label="Engine order Screen Off uses for Armoury Crate">
+        <option value="agent-desktop,uia">agent-desktop → current method</option>
+        <option value="uia,agent-desktop">current method → agent-desktop</option>
+        <option value="agent-desktop">agent-desktop only</option>
+        <option value="uia">current method only</option>
+      </select>
+      <span class="state" id="screenoff-state"></span>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <h2>Flows <button class="small" id="new-flow" title="Create a new flow">+ New</button></h2>
+      <ul class="list" id="flows"></ul>
+      <h2>Runs
+        <select id="run-filter" aria-label="Filter runs">
+          <option value="">all</option>
+          <option value="studio">studio</option>
+          <option value="screen-off">screen-off</option>
+          <option value="cli">cli</option>
+        </select>
+      </h2>
+      <ul class="list" id="runs"></ul>
+    </aside>
+    <section class="workspace">
+      <div class="toolbar" id="toolbar"></div>
+      <div class="canvas" id="canvas"><div class="empty">Pick a flow on the left.</div></div>
+      <div class="console" id="console" aria-live="polite"></div>
+    </section>
+    <section class="inspector" id="inspector"><div class="empty">Click a node to edit it.</div></section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "armoury-dark",
+  "description": "Turn ASUS Aura lighting off: open Armoury Crate off-screen, select the Dark (Off) effect, close it.",
+  "app": "ArmouryCrate.exe",
+  "window": "Armoury Crate",
+  "engines": ["agent-desktop", "uia"],
+  "actions": [
+    { "action": "launch", "label": "Open Armoury Crate", "aumid": "B9ECED6F.ArmouryCrate_qmba6cd70vzyy!App", "if_missing": true },
+    { "action": "wait", "label": "Window appears", "until": "window", "timeout": 40000 },
+    { "action": "window", "label": "Move off-screen", "op": "park" },
+    { "action": "include", "label": "Select Dark", "flow": "armoury-select-effect", "params": { "effect_id": "DarkBtn" } },
+    { "action": "wait", "label": "Let Armoury apply it", "duration": 1500 },
+    { "action": "window", "label": "Close Armoury Crate", "op": "close" }
+  ]
+}

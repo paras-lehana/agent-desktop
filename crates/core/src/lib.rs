@@ -21,6 +21,9 @@ pub mod trace;
 pub mod tree;
 mod wait;
 
+pub use actionability::unknown_visibility::{
+    ALLOW_UNKNOWN_VISIBILITY_ENV, allow_unknown_visibility, set_allow_unknown_visibility,
+};
 pub use actions::action::Action;
 pub use actions::action_request::ActionRequest;
 pub use actions::action_result::ActionResult;

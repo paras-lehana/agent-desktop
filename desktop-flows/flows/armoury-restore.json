@@ -1,0 +1,16 @@
+{
+  "name": "armoury-restore",
+  "description": "Turn ASUS Aura lighting back on with an effect (default Breathing), with Armoury Crate kept off-screen and closed afterwards.",
+  "app": "ArmouryCrate.exe",
+  "window": "Armoury Crate",
+  "engines": ["agent-desktop", "uia"],
+  "params": { "effect_id": "BreathBtn" },
+  "actions": [
+    { "action": "launch", "label": "Open Armoury Crate", "aumid": "B9ECED6F.ArmouryCrate_qmba6cd70vzyy!App", "if_missing": true },
+    { "action": "wait", "label": "Window appears", "until": "window", "timeout": 40000 },
+    { "action": "window", "label": "Move off-screen", "op": "park" },
+    { "action": "include", "label": "Select effect", "flow": "armoury-select-effect", "params": { "effect_id": "{{effect_id}}" } },
+    { "action": "wait", "label": "Let Armoury apply it", "duration": 1500 },
+    { "action": "window", "label": "Close Armoury Crate", "op": "close" }
+  ]
+}

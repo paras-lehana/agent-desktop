@@ -1,5 +1,18 @@
 # agent-desktop
 
+> **This is a fork** ([paras-lehana/agent-desktop](https://github.com/paras-lehana/agent-desktop) of
+> [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)). It adds two things and changes
+> nothing else:
+> - **`--allow-unknown-visibility`** (or `AGENT_DESKTOP_ALLOW_UNKNOWN_VISIBILITY=1`): act on a control whose
+>   visibility the app does not report, for actions delivered without a pointer. Stock 1.3.1 refuses such
+>   controls (for example ASUS Armoury Crate's lighting effect buttons). Code:
+>   `crates/core/src/actionability/unknown_visibility.rs`.
+> - **[`desktop-flows/`](desktop-flows/README.md)**: JSON action flows run with agent-desktop first and direct
+>   Windows UI Automation as fallback, plus a local n8n-style studio. Used by
+>   [Screen Off](https://github.com/paras-lehana/screen-off).
+>
+> Everything below is the upstream README.
+
 Computer use for AI agents: see and operate desktop apps on macOS, Windows, and Linux through the OS accessibility tree.
 
 <p>

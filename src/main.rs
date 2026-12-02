@@ -94,6 +94,9 @@ fn run() -> ExitCode {
     };
 
     init_tracing(cli.visual_debug.verbose);
+    if cli.interaction.allow_unknown_visibility {
+        agent_desktop_core::set_allow_unknown_visibility(true);
+    }
 
     let mut cmd = match cli.command.take() {
         Some(c) => c,

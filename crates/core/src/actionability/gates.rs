@@ -13,6 +13,20 @@ pub(super) fn visibility(
     requires_geometry: bool,
     delivered_without_pointer: bool,
 ) -> ActionabilityCheck {
+    // Fork: --allow-unknown-visibility (see unknown_visibility.rs). `select` counts as needing
+    // geometry here but is delivered semantically, so the pointer test is what matters.
+    super::unknown_visibility::relax(
+        visibility_strict(evidence, requires_geometry, delivered_without_pointer),
+        super::unknown_visibility::allow_unknown_visibility(),
+        requires_geometry && !delivered_without_pointer,
+    )
+}
+
+fn visibility_strict(
+    evidence: &ActionabilityEvidence,
+    requires_geometry: bool,
+    delivered_without_pointer: bool,
+) -> ActionabilityCheck {
     match evidence.state.hidden {
         Some(true) => return fail("visible", "live hidden state is true"),
         None if !evidence.states_complete => {

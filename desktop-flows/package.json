@@ -1,0 +1,27 @@
+{
+  "name": "desktop-flows",
+  "version": "0.1.0",
+  "description": "JSON action flows for desktop apps, run through agent-desktop with direct Windows UI Automation as fallback, plus a local flow studio.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "desktop-flow": "bin/desktop-flow.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/desktop-flow.js serve",
+    "test": "node --test \"test/*.test.js\"",
+    "test:live": "node --test \"test/live/*.test.js\""
+  },
+  "files": [
+    "bin",
+    "src",
+    "public",
+    "flows",
+    "config.example.json",
+    "README.md",
+    "CHANGELOG.md"
+  ]
+}

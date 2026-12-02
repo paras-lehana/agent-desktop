@@ -1,0 +1,14 @@
+{
+  "name": "armoury-select-effect",
+  "description": "Inside an open Armoury Crate window: Lighting & Aura Sync > Aura Effects > one effect, verified. Screen Off runs this between its own window handling.",
+  "app": "ArmouryCrate.exe",
+  "window": "Armoury Crate",
+  "engines": ["agent-desktop", "uia"],
+  "params": { "effect_id": "DarkBtn" },
+  "actions": [
+    { "action": "select", "label": "Lighting & Aura Sync", "target": { "name": "Lighting & Aura Sync" }, "timeout": 40000 },
+    { "action": "select", "label": "Aura Effects tab", "target": { "name": "Aura Effects" }, "timeout": 20000 },
+    { "action": "select", "label": "Effect {{effect_id}}", "target": { "native_id": "{{effect_id}}" }, "timeout": 20000 },
+    { "action": "assert", "label": "Effect is selected", "target": { "native_id": "{{effect_id}}" }, "property": "selected", "equals": true }
+  ]
+}

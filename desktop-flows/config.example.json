@@ -1,0 +1,17 @@
+{
+  "port": 4790,
+  "flowsDir": "flows",
+  "runsDir": "~/.desktop-flows/runs",
+  "engines": ["agent-desktop", "uia"],
+  "agentDesktop": {
+    "binary": "../target/release/agent-desktop.exe",
+    "allowUnknownVisibility": true,
+    "callTimeoutMs": 20000
+  },
+  "uia": {
+    "powershell": "powershell.exe"
+  },
+  "screenOff": {
+    "settingsPath": ""
+  }
+}
