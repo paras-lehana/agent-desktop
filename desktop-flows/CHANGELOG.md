@@ -1,5 +1,9 @@
 # Changelog — desktop-flows
 
+## 0.1.1 — 7 December 2026
+- `Open-Studio.ps1`: starts the studio server hidden when it is not running and opens the page; `-NoBrowser`,
+  `-Stop`. Screen Off's `Install-Shortcuts.ps1` points its "Desktop Flows Studio" shortcut here.
+
 ## 0.1.0 — 2 December 2026
 - First version: JSON action flows (`launch`, `wait`, `window`, `select`, `click`, `fill`, `extract`,
   `assert`, `include`), params and `{{placeholders}}`, per-step engine order with fallback

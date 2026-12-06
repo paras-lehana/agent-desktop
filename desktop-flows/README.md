@@ -64,6 +64,7 @@ Environment overrides: `DESKTOP_FLOWS_PORT`, `DESKTOP_FLOWS_ENGINES`, `DESKTOP_F
 ## Use
 
 ```powershell
+.\Open-Studio.ps1                                               # start the studio hidden if needed and open it (-Stop, -NoBrowser)
 node bin\desktop-flow.js serve                                  # studio at http://127.0.0.1:4790/
 node bin\desktop-flow.js run calculator-demo                    # run by name (flowsDir) or path to a .json
 node bin\desktop-flow.js run armoury-restore --param effect_id=RainbowBtn
